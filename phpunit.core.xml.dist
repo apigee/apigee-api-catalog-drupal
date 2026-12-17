@@ -9,8 +9,7 @@
 <phpunit bootstrap="tests/bootstrap.php" colors="true"
          beStrictAboutTestsThatDoNotTestAnything="true"
          beStrictAboutOutputDuringTests="true"
-         beStrictAboutChangesToGlobalState="true"
-         printerClass="\Drupal\Tests\Listeners\HtmlOutputPrinter">
+         beStrictAboutChangesToGlobalState="true">
   <php>
     <!-- Set error reporting to E_ALL. -->
     <ini name="error_reporting" value="32767"/>
@@ -42,37 +41,30 @@
   </php>
   <testsuites>
     <testsuite name="unit">
-      <file>./tests/TestSuites/UnitTestSuite.php</file>
+      <directory>../modules/*/**/tests/src/Unit</directory>
     </testsuite>
     <testsuite name="kernel">
-      <file>./tests/TestSuites/KernelTestSuite.php</file>
+      <directory>../modules/*/**/tests/src/Kernel</directory>
     </testsuite>
     <testsuite name="functional">
-      <file>./tests/TestSuites/FunctionalTestSuite.php</file>
+      <directory>../modules/*/**/tests/src/Functional</directory>
     </testsuite>
     <testsuite name="functional-javascript">
-      <file>./tests/TestSuites/FunctionalJavascriptTestSuite.php</file>
+      <directory>../modules/*/**/tests/src/FunctionalJavascript</directory>
     </testsuite>
     <testsuite name="build">
-      <file>./tests/TestSuites/BuildTestSuite.php</file>
+      <directory>../modules/*/**/tests/src/Build</directory>
     </testsuite>
   </testsuites>
-  <listeners>
-    <listener class="\Drupal\Tests\Listeners\DrupalListener">
-    </listener>
-    <!-- The Symfony deprecation listener has to come after the Drupal listener -->
-    <listener class="Symfony\Bridge\PhpUnit\SymfonyTestsListener">
-    </listener>
-  </listeners>
   <!-- Filter for coverage reports. -->
-  <filter>
-    <whitelist processUncoveredFilesFromWhitelist="true">
+  <source>
+    <include>
       <directory>../modules/contrib/apigee_api_catalog</directory>
-      <!-- By definition test classes have no tests. -->
-      <exclude>
-        <directory>../modules/contrib/apigee_api_catalog/tests</directory>
-        <directory>../modules/contrib/apigee_api_catalog/test_modules</directory>
-      </exclude>
-    </whitelist>
-  </filter>
+    </include>
+    <!-- By definition test classes have no tests. -->
+    <exclude>
+      <directory>../modules/contrib/apigee_api_catalog/tests</directory>
+      <directory>../modules/contrib/apigee_api_catalog/test_modules</directory>
+    </exclude>
+  </source>
 </phpunit>
