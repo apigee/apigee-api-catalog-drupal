@@ -22,6 +22,7 @@ namespace Drupal\Tests\apigee_api_catalog\Functional;
 
 use Drupal\Core\Url;
 use Drupal\Tests\BrowserTestBase;
+use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * Tests smartdoc routing compatibility.
@@ -58,6 +59,20 @@ class SmartdocRoutingTest extends BrowserTestBase {
    * @var \Drupal\node\NodeInterface
    */
   protected $apidoc;
+
+  /**
+   * {@inheritdoc}
+   */
+  protected function installModulesFromClassProperty(ContainerInterface $container) {
+    // Drupal 11.5 moved text_with_summary (and its config schema) into a
+    // separate core module that does not exist in Drupal 11.4.
+    if ($container->get('extension.list.module')->exists('text_with_summary')) {
+      $this->assertTrue($container->get('module_installer')->install(['text_with_summary'], TRUE));
+      $container = \Drupal::getContainer();
+      $this->container = $container;
+    }
+    parent::installModulesFromClassProperty($container);
+  }
 
   /**
    * {@inheritdoc}

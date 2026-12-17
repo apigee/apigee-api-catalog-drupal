@@ -68,6 +68,12 @@ class ApidocEntityTest extends KernelTestBase {
   protected function setUp(): void {
     parent::setUp();
 
+    // Drupal 11.5 moved text_with_summary (and its config schema) into a
+    // separate core module that does not exist in Drupal 11.4.
+    if ($this->container->get('extension.list.module')->exists('text_with_summary')) {
+      $this->enableModules(['text_with_summary']);
+    }
+
     $this->installSchema('user', ['users_data']);
     $this->installSchema('node', ['node_access']);
     $this->installEntitySchema('user');
