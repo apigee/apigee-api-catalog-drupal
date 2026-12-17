@@ -30,10 +30,10 @@ jobs:
           - "8.5"
         drupal-core:
           - "10.6.x"
-          - "11.5.x"
+          - "11.4.x"
         exclude:
           - php-version: "8.2"
-            drupal-core: "11.5.x"
+            drupal-core: "11.4.x"
           - php-version: "8.5"
             drupal-core: "10.6.x"
 
