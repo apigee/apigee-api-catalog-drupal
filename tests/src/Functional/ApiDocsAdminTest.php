@@ -27,6 +27,7 @@ use Drupal\Tests\TestFileCreationTrait;
 use Drupal\TestTools\Random;
 use Drupal\file\Entity\File;
 use Drupal\file\FileInterface;
+use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * Simple test to ensure that main page loads with module enabled.
@@ -70,6 +71,19 @@ class ApiDocsAdminTest extends BrowserTestBase {
   protected function setupMenus() {
     $this->drupalPlaceBlock('local_actions_block');
     $this->drupalPlaceBlock('local_tasks_block');
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  protected function installModulesFromClassProperty(ContainerInterface $container) {
+    // Enable text_with_summary when present (Drupal 11.5+, CR #3568381).
+    if ($container->get('extension.list.module')->exists('text_with_summary')) {
+      $this->assertTrue($container->get('module_installer')->install(['text_with_summary'], TRUE));
+      $container = \Drupal::getContainer();
+      $this->container = $container;
+    }
+    parent::installModulesFromClassProperty($container);
   }
 
   /**

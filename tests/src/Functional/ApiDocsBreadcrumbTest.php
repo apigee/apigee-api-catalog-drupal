@@ -22,6 +22,7 @@ namespace Drupal\Tests\apigee_api_catalog\Functional;
 
 use Drupal\Core\Url;
 use Drupal\Tests\BrowserTestBase;
+use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * Tests apidoc breadcrumb.
@@ -29,14 +30,6 @@ use Drupal\Tests\BrowserTestBase;
  * @group apigee_api_catalog
  */
 class ApiDocsBreadcrumbTest extends BrowserTestBase {
-
-  /**
-   * {@inheritdoc}
-   *
-   * Use minimal instead of testing so Drupal 11.4's testing profile does not
-   * pre-install node.body as text_long instead of text_with_summary.
-   */
-  protected $profile = 'minimal';
 
   /**
    * {@inheritdoc}
@@ -60,6 +53,19 @@ class ApiDocsBreadcrumbTest extends BrowserTestBase {
    * @var \Drupal\node\NodeInterface
    */
   protected $apidoc;
+
+  /**
+   * {@inheritdoc}
+   */
+  protected function installModulesFromClassProperty(ContainerInterface $container) {
+    // Enable text_with_summary when present (Drupal 11.5+, CR #3568381).
+    if ($container->get('extension.list.module')->exists('text_with_summary')) {
+      $this->assertTrue($container->get('module_installer')->install(['text_with_summary'], TRUE));
+      $container = \Drupal::getContainer();
+      $this->container = $container;
+    }
+    parent::installModulesFromClassProperty($container);
+  }
 
   /**
    * {@inheritdoc}
