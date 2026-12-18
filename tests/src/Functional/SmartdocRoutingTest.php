@@ -22,6 +22,7 @@ namespace Drupal\Tests\apigee_api_catalog\Functional;
 
 use Drupal\Core\Url;
 use Drupal\Tests\BrowserTestBase;
+use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * Tests smartdoc routing compatibility.
@@ -29,6 +30,14 @@ use Drupal\Tests\BrowserTestBase;
  * @group apigee_api_catalog
  */
 class SmartdocRoutingTest extends BrowserTestBase {
+
+  /**
+   * {@inheritdoc}
+   *
+   * Use minimal instead of testing so Drupal 11.4+'s testing profile does not
+   * pre-install node.body as text_long instead of text_with_summary.
+   */
+  protected $profile = 'minimal';
 
   /**
    * {@inheritdoc}
@@ -50,6 +59,19 @@ class SmartdocRoutingTest extends BrowserTestBase {
    * @var \Drupal\node\NodeInterface
    */
   protected $apidoc;
+
+  /**
+   * {@inheritdoc}
+   */
+  protected function installModulesFromClassProperty(ContainerInterface $container) {
+    // Enable text_with_summary on Drupal 11.5+ (CR #3568381).
+    if (version_compare(\Drupal::VERSION, '11.5', '>=')) {
+      $this->assertTrue($container->get('module_installer')->install(['text_with_summary'], TRUE));
+      $container = \Drupal::getContainer();
+      $this->container = $container;
+    }
+    parent::installModulesFromClassProperty($container);
+  }
 
   /**
    * {@inheritdoc}

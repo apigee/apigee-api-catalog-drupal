@@ -68,6 +68,11 @@ class ApidocEntityTest extends KernelTestBase {
   protected function setUp(): void {
     parent::setUp();
 
+    // Enable text_with_summary on Drupal 11.5+ (CR #3568381).
+    if (version_compare(\Drupal::VERSION, '11.5', '>=')) {
+      $this->enableModules(['text_with_summary']);
+    }
+
     $this->installSchema('user', ['users_data']);
     $this->installSchema('node', ['node_access']);
     $this->installEntitySchema('user');

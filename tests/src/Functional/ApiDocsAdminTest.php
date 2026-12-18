@@ -27,6 +27,7 @@ use Drupal\Tests\TestFileCreationTrait;
 use Drupal\TestTools\Random;
 use Drupal\file\Entity\File;
 use Drupal\file\FileInterface;
+use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * Simple test to ensure that main page loads with module enabled.
@@ -36,6 +37,14 @@ use Drupal\file\FileInterface;
 class ApiDocsAdminTest extends BrowserTestBase {
 
   use TestFileCreationTrait;
+
+  /**
+   * {@inheritdoc}
+   *
+   * Use minimal instead of testing so Drupal 11.4+'s testing profile does not
+   * pre-install node.body as text_long instead of text_with_summary.
+   */
+  protected $profile = 'minimal';
 
   /**
    * {@inheritdoc}
@@ -70,6 +79,19 @@ class ApiDocsAdminTest extends BrowserTestBase {
   protected function setupMenus() {
     $this->drupalPlaceBlock('local_actions_block');
     $this->drupalPlaceBlock('local_tasks_block');
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  protected function installModulesFromClassProperty(ContainerInterface $container) {
+    // Enable text_with_summary on Drupal 11.5+ (CR #3568381).
+    if (version_compare(\Drupal::VERSION, '11.5', '>=')) {
+      $this->assertTrue($container->get('module_installer')->install(['text_with_summary'], TRUE));
+      $container = \Drupal::getContainer();
+      $this->container = $container;
+    }
+    parent::installModulesFromClassProperty($container);
   }
 
   /**
