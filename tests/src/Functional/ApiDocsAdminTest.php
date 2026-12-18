@@ -39,14 +39,6 @@ class ApiDocsAdminTest extends BrowserTestBase {
 
   /**
    * {@inheritdoc}
-   *
-   * Use minimal instead of testing so Drupal 11.4's testing profile does not
-   * pre-install node.body as text_long instead of text_with_summary.
-   */
-  protected $profile = 'minimal';
-
-  /**
-   * {@inheritdoc}
    */
   protected $defaultTheme = 'stark';
 

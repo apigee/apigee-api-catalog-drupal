@@ -29,6 +29,7 @@ jobs:
           - "8.5"
         drupal-core:
           - "11.4.x"
+          - "11.5.x"
 
     steps:
 
