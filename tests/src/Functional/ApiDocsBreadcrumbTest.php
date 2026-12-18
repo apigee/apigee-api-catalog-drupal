@@ -58,8 +58,8 @@ class ApiDocsBreadcrumbTest extends BrowserTestBase {
    * {@inheritdoc}
    */
   protected function installModulesFromClassProperty(ContainerInterface $container) {
-    // Enable text_with_summary when present (Drupal 11.5+, CR #3568381).
-    if ($container->get('extension.list.module')->exists('text_with_summary')) {
+    // Enable text_with_summary on Drupal 11.5+ (CR #3568381).
+    if (version_compare(\Drupal::VERSION, '11.5', '>=')) {
       $this->assertTrue($container->get('module_installer')->install(['text_with_summary'], TRUE));
       $container = \Drupal::getContainer();
       $this->container = $container;
